@@ -32,13 +32,17 @@ const getNewsById = async (req, res) => {
 // @route   POST /api/news
 // @access  Private
 const createNews = async (req, res) => {
-  const { title, content, image, author } = req.body;
+  const { title, content, image, author, mins } = req.body;
+
+  // Calculate reading time implicitly if not provided
+  const readingTime = mins || (content ? Math.ceil(content.trim().split(/\s+/).length / 200) : 1);
 
   const news = new News({
     title,
     content,
     image,
     author: author || 'Admin', // Default author if not provided
+    mins: readingTime,
   });
 
   try {
@@ -53,7 +57,7 @@ const createNews = async (req, res) => {
 // @route   PUT /api/news/:id
 // @access  Private
 const updateNews = async (req, res) => {
-  const { title, content, image, author } = req.body;
+  const { title, content, image, author, mins } = req.body;
 
   try {
     const news = await News.findById(req.params.id);
@@ -63,6 +67,12 @@ const updateNews = async (req, res) => {
       news.content = content || news.content;
       news.image = image || news.image;
       news.author = author || news.author;
+
+      if (mins) {
+        news.mins = mins;
+      } else if (content) {
+        news.mins = Math.ceil(content.trim().split(/\s+/).length / 200);
+      }
 
       const updatedNews = await news.save();
       res.json(updatedNews);

@@ -82,9 +82,11 @@ The backend for your website has been successfully set up using Node.js, Express
   "title": "Tech Trends 2024",
   "content": "Deep dive into AI...",
   "image": "https://example.com/news-cover.png",
-  "author": "Jane Doe" 
+  "author": "Jane Doe",
+  "mins": 5
 }
 ```
+*Note: `mins` (estimated reading time in minutes) is optional. If not provided, it will be automatically calculated based on the content length.*
 
 **PUT** `/api/news/:id` - Update news (Protected).
 *Headers: `Authorization: Bearer <token>`*
