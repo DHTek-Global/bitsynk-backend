@@ -15,6 +15,9 @@ const newsSchema = mongoose.Schema({
   author: {
     type: String,
   },
+  mins: {
+    type: Number,
+  },
   date: {
     type: Date,
     default: Date.now,
